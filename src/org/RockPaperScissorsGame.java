@@ -23,7 +23,8 @@ class GameManager {
         System.out.print("输入 1, 2, 3, 4, 5: ");
         String choice = scanner.next();
         String computerType = "computer_random";
-        if ("2".equals(choice)) {
+        if ("1".equals(choice));
+        else if ("2".equals(choice)) {
             computerType = "computer_rock";
         } else if ("3".equals(choice)) {
             computerType = "computer_paper";

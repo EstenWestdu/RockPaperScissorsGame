@@ -1,10 +1,8 @@
 package org;
 import java.util.Random;
 import java.util.Scanner;
-import org.State.Rock;
-import org.State.Paper;
-import org.State.Scissors;
 import org.State.HandState;
+import org.State.HandStateFactory;
 
 public class Strategy {
         // [模式: Strategy] 出拳策略接口
@@ -23,9 +21,9 @@ public class Strategy {
             public HandState generateMove() {
                 int choice = random.nextInt(3);
                 switch (choice) {
-                    case 0: return new Rock();
-                    case 1: return new Paper();
-                    default: return new Scissors();
+                    case 0: return HandStateFactory.getHandState("rock");
+                    case 1: return HandStateFactory.getHandState("paper");
+                    default: return HandStateFactory.getHandState("scissors");
                 }
             }
         }
@@ -48,14 +46,14 @@ public class Strategy {
                 double expScissors = (-1) * pRock + 1 * pPaper + 0 * pScissors;
 
                 // 选择期望收益最大的动作；若有平局则选择针对最可能对手的反制
-                if (expRock > expPaper && expRock > expScissors) return new Rock();
-                if (expPaper > expRock && expPaper > expScissors) return new Paper();
-                if (expScissors > expRock && expScissors > expPaper) return new Scissors();
+                if (expRock > expPaper && expRock > expScissors) return HandStateFactory.getHandState("rock");
+                if (expPaper > expRock && expPaper > expScissors) return HandStateFactory.getHandState("paper");
+                if (expScissors > expRock && expScissors > expPaper) return HandStateFactory.getHandState("scissors");
 
                 // 平局或无法区分时，反制最可能的对手出拳
-                if (pRock >= pPaper && pRock >= pScissors) return new Paper();
-                if (pPaper >= pRock && pPaper >= pScissors) return new Scissors();
-                return new Rock();
+                if (pRock >= pPaper && pRock >= pScissors) return HandStateFactory.getHandState("paper");
+                if (pPaper >= pRock && pPaper >= pScissors) return HandStateFactory.getHandState("scissors");
+                return HandStateFactory.getHandState("rock");
             }
 
             @Override
@@ -71,7 +69,7 @@ public class Strategy {
         static class AlwaysRockStrategy implements MoveStrategy {
             @Override
             public HandState generateMove() {
-                return new Rock();
+                return HandStateFactory.getHandState("rock");
             }
         }
         
@@ -81,7 +79,7 @@ public class Strategy {
         static class AlwaysPaperStrategy implements MoveStrategy {
             @Override
             public HandState generateMove() {
-                return new Paper();
+                return HandStateFactory.getHandState("paper");
             }
         }
 
@@ -89,7 +87,7 @@ public class Strategy {
         static class AlwaysScissorsStrategy implements MoveStrategy {       
             @Override
             public HandState generateMove() {
-                return new Scissors();
+                return HandStateFactory.getHandState("scissors");
             }
         }
 
@@ -105,9 +103,9 @@ public class Strategy {
             public HandState generateMove() {
                 System.out.print("请输入出拳 (1.石头 2.布 3.剪刀): ");
                 String input = scanner.next();
-                if ("1".equals(input)) return new Rock();
-                if ("2".equals(input)) return new Paper();
-                if ("3".equals(input)) return new Scissors();
+                if ("1".equals(input)) return HandStateFactory.getHandState("rock");
+                if ("2".equals(input)) return HandStateFactory.getHandState("paper");
+                if ("3".equals(input)) return HandStateFactory.getHandState("scissors");
                 System.out.println("输入错误，重新输入。");
                 return generateMove();
             }

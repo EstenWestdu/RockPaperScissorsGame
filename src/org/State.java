@@ -6,7 +6,7 @@ public class State {
         WIN, LOSE, DRAW
     }
 
-    // [模式4: State] 手势状态接口
+    // [模式: State] 手势状态接口
     // 利用双分派技术消除 if-else
     interface HandState {
         Result compete(HandState other);
@@ -19,58 +19,79 @@ public class State {
         String getName();
     }
 
-    // 具体状态：石头
-    static class Rock implements HandState {
-        @Override
-        public String getName() { return "石头"; }
+    // [模式: Flyweight] 手势枚举，实现享元模式
+    enum HandGesture implements HandState {
+        ROCK("石头") {
+            @Override
+            public Result compete(HandState other) {
+                return other.competeWithRock();
+            }
 
-        @Override
-        public Result compete(HandState other) {
-            // 第一步分派：我是石头，请你(other)告诉我，面对石头你会怎么样
-            return other.competeWithRock(); 
+            @Override
+            public Result competeWithRock() { return Result.DRAW; }
+
+            @Override
+            public Result competeWithPaper() { return Result.LOSE; }
+
+            @Override
+            public Result competeWithScissors() { return Result.WIN; }
+        },
+        PAPER("布") {
+            @Override
+            public Result compete(HandState other) {
+                return other.competeWithPaper();
+            }
+
+            @Override
+            public Result competeWithRock() { return Result.WIN; }
+
+            @Override
+            public Result competeWithPaper() { return Result.DRAW; }
+
+            @Override
+            public Result competeWithScissors() { return Result.LOSE; }
+        },
+        SCISSORS("剪刀") {
+            @Override
+            public Result compete(HandState other) {
+                return other.competeWithScissors();
+            }
+
+            @Override
+            public Result competeWithRock() { return Result.LOSE; }
+
+            @Override
+            public Result competeWithPaper() { return Result.WIN; }
+
+            @Override
+            public Result competeWithScissors() { return Result.DRAW; }
+        };
+
+        private final String name;
+
+        HandGesture(String name) {
+            this.name = name;
         }
 
         @Override
-        public Result competeWithRock() { return Result.DRAW; }
-
-        @Override
-        public Result competeWithPaper() { return Result.LOSE; }  // 对方是布，我是石头 -> 我方输
-
-        @Override
-        public Result competeWithScissors() { return Result.WIN; } // 对方是剪刀，我是石头 -> 我方赢
+        public String getName() {
+            return name;
+        }
     }
 
-    // 具体状态：布
-    static class Paper implements HandState {
-        @Override
-        public String getName() { return "布"; }
-        @Override
-        public Result compete(HandState other) { return other.competeWithPaper(); }
-
-        @Override
-        public Result competeWithRock() { return Result.WIN; } // 对方是石头，我是布 -> 我方赢
-        
-        @Override
-        public Result competeWithPaper() { return Result.DRAW; } 
-        
-        @Override
-        public Result competeWithScissors() { return Result.LOSE; } // 对方是剪刀，我是布 -> 我方输
-    }
-
-    // 具体状态：剪刀
-    static class Scissors implements HandState {
-        @Override
-        public String getName() { return "剪刀"; }
-        @Override
-        public Result compete(HandState other) { return other.competeWithScissors(); }
-
-        @Override
-        public Result competeWithRock() { return Result.LOSE; } // 对方是石头，我是剪刀 -> 我方输
-        
-        @Override
-        public Result competeWithPaper() { return Result.WIN; } // 对方是布，我是剪刀 -> 我方赢
-        
-        @Override
-        public Result competeWithScissors() { return Result.DRAW; }
+    // [模式: Flyweight] 手势享元工厂
+    static class HandStateFactory {
+        public static HandState getHandState(String type) {
+            switch (type.toLowerCase()) {
+                case "rock":
+                    return HandGesture.ROCK;
+                case "paper":
+                    return HandGesture.PAPER;
+                case "scissors":
+                    return HandGesture.SCISSORS;
+                default:
+                    throw new IllegalArgumentException("未知的手势类型: " + type);
+            }
+        }
     }
 }

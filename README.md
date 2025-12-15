@@ -30,6 +30,14 @@
   - 例：`Rock.compete(Paper)`  调用 `Paper.competeWithRock()`  返回石头输的结果
   - 代码优雅易维护，逻辑清晰
 
+####  **享元模式 (Flyweight Pattern)**
+- **位置**: `State.java` 中的 `HandGesture` 枚举和 `HandStateFactory`
+- **亮点**:
+  - 将手势对象设计为枚举，实现共享以减少内存占用
+  - 通过工厂统一获取手势对象，避免重复创建实例
+  - 易于扩展新手势，只需在枚举中添加新值
+  - 统一获取方法 `getHandState(String type)`，避免多个相似的方法
+
 ####  **单例模式 (Singleton Pattern)**
 - **位置**: RockPaperScissorsGame.java 中的 GameManager
 - **亮点**:
@@ -79,9 +87,9 @@
 2. **电脑难度**:
    - `1 - 随机电脑    （无策略，完全随机）`
    - `2 - 石头电脑    （固定出石头）`
-   - `3 - 布电脑      （固定出布）`
+   - `3 - 纯布电脑    （固定出布）`
    - `4 - 剪刀电脑    （固定出剪刀）`
-   - `5 - **智能电脑**（自适应学习，最强）`
+   - `5 - 智能电脑    （自适应学习，最强）`
 
 ---
 
@@ -126,7 +134,7 @@ SCPgame/
        AlwaysScissorsStrategy     # 固定剪刀
        IntelligentStrategy        #  AI 智能策略（期望收益最大化）
        HumanStrategy              # 人类输入
-    State.java                     # 状态模式：HandState + Rock/Paper/Scissors
+    State.java                     # 状态模式 + 享元模式：HandState接口、HandGesture枚举、HandStateFactory
  bin/                               # 编译输出目录
  lib/                               # 依赖库目录（暂无外部依赖）
 ```
@@ -139,6 +147,7 @@ SCPgame/
 | **策略模式** | Strategy.java | 多种算法族的切换 | 接口设计、开闭原则 |
 | **工厂模式** | Factory.java | 对象创建的统一管理 | 工厂方法、依赖注入 |
 | **状态模式** | State.java | 状态转移逻辑的模块化 | 双分派、多态 |
+| **享元模式** | State.java | 共享对象以减少内存使用 | 对象池、枚举应用 |
 | **单例模式** | GameManager | 全局唯一实例 | 线程安全、懒加载 |
 
 ---
@@ -175,5 +184,5 @@ SCPgame/
 ---
 
 **作者**: Java 设计模式学习项目  
-**更新时间**: 2025年12月  
+**更新时间**: 2025年12月15日  
 **难度**:  (中等)
